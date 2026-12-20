@@ -1,0 +1,21 @@
+# Imaging data (download from TCIA; see README)
+UCSF-PDGM-v5/
+UCSF-PDGM-metadata_v5.csv
+*.nii
+*.nii.gz
+
+# Training outputs, checkpoints, caches, logs
+outputs/
+*.pt
+*.pth
+*.joblib
+slice_cache/
+slurm-*.out
+slurm-*.err
+
+# Environments and OS files
+.venv*/
+__pycache__/
+*.pyc
+.DS_Store
+~$*

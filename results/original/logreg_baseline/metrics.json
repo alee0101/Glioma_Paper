@@ -1,0 +1,171 @@
+{
+  "split_summary": {
+    "all": {
+      "low_grade": 99,
+      "high_grade": 396
+    },
+    "train": {
+      "low_grade": 69,
+      "high_grade": 277
+    },
+    "validation": {
+      "low_grade": 15,
+      "high_grade": 59
+    },
+    "test": {
+      "low_grade": 15,
+      "high_grade": 60
+    },
+    "n_features": 195,
+    "modalities": [
+      "T1c_bias",
+      "T2_bias",
+      "FLAIR_bias",
+      "ADC"
+    ]
+  },
+  "best_validation_config": {
+    "strategy": "select_k",
+    "C": 1.0,
+    "k_best": 40
+  },
+  "chosen_threshold": 0.5175874796499121,
+  "validation_before_refit": {
+    "split": "validation",
+    "threshold": 0.5175874796499121,
+    "accuracy": 0.9324324324324325,
+    "balanced_accuracy": 0.9576271186440678,
+    "f1_high_grade": 0.9557522123893806,
+    "average_precision": 0.9924434536837876,
+    "confusion_matrix": [
+      [
+        15,
+        0
+      ],
+      [
+        5,
+        54
+      ]
+    ],
+    "classification_report": {
+      "low_grade": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1-score": 0.8571428571428571,
+        "support": 15.0
+      },
+      "high_grade": {
+        "precision": 1.0,
+        "recall": 0.9152542372881356,
+        "f1-score": 0.9557522123893806,
+        "support": 59.0
+      },
+      "accuracy": 0.9324324324324325,
+      "macro avg": {
+        "precision": 0.875,
+        "recall": 0.9576271186440678,
+        "f1-score": 0.9064475347661188,
+        "support": 74.0
+      },
+      "weighted avg": {
+        "precision": 0.9493243243243243,
+        "recall": 0.9324324324324325,
+        "f1-score": 0.9357638295691394,
+        "support": 74.0
+      }
+    },
+    "auroc": 0.9672316384180791
+  },
+  "train_val": {
+    "split": "train_val",
+    "threshold": 0.5175874796499121,
+    "accuracy": 0.9333333333333333,
+    "balanced_accuracy": 0.9494047619047619,
+    "f1_high_grade": 0.9567901234567902,
+    "average_precision": 0.9947329680748584,
+    "confusion_matrix": [
+      [
+        82,
+        2
+      ],
+      [
+        26,
+        310
+      ]
+    ],
+    "classification_report": {
+      "low_grade": {
+        "precision": 0.7592592592592593,
+        "recall": 0.9761904761904762,
+        "f1-score": 0.8541666666666666,
+        "support": 84.0
+      },
+      "high_grade": {
+        "precision": 0.9935897435897436,
+        "recall": 0.9226190476190477,
+        "f1-score": 0.9567901234567902,
+        "support": 336.0
+      },
+      "accuracy": 0.9333333333333333,
+      "macro avg": {
+        "precision": 0.8764245014245015,
+        "recall": 0.9494047619047619,
+        "f1-score": 0.9054783950617284,
+        "support": 420.0
+      },
+      "weighted avg": {
+        "precision": 0.9467236467236467,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9362654320987654,
+        "support": 420.0
+      }
+    },
+    "auroc": 0.9826388888888888
+  },
+  "test": {
+    "split": "test",
+    "threshold": 0.5175874796499121,
+    "accuracy": 0.8666666666666667,
+    "balanced_accuracy": 0.7916666666666666,
+    "f1_high_grade": 0.9166666666666666,
+    "average_precision": 0.9173036109902197,
+    "confusion_matrix": [
+      [
+        10,
+        5
+      ],
+      [
+        5,
+        55
+      ]
+    ],
+    "classification_report": {
+      "low_grade": {
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6666666666666666,
+        "support": 15.0
+      },
+      "high_grade": {
+        "precision": 0.9166666666666666,
+        "recall": 0.9166666666666666,
+        "f1-score": 0.9166666666666666,
+        "support": 60.0
+      },
+      "accuracy": 0.8666666666666667,
+      "macro avg": {
+        "precision": 0.7916666666666666,
+        "recall": 0.7916666666666666,
+        "f1-score": 0.7916666666666666,
+        "support": 75.0
+      },
+      "weighted avg": {
+        "precision": 0.8666666666666667,
+        "recall": 0.8666666666666667,
+        "f1-score": 0.8666666666666667,
+        "support": 75.0
+      }
+    },
+    "auroc": 0.8577777777777778
+  }
+}
