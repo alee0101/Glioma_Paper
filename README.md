@@ -18,7 +18,7 @@ The study is a retrospective comparison of seven models for binary glioma gradin
 | SliceFormer (ImageNet-pretrained) | 0.956 (0.901–0.991) | 0.920 | 0.868 | 0.967 | 0.733 | reference |
 | Fusion Mixture-of-Experts | 0.926 (0.847–0.982) | 0.907 | 0.850 | 0.950 | 0.733 | 0.34 |
 
-Confidence intervals come from 2,000 class-stratified patient-level bootstrap resamples of the test set. AUROCs are compared with DeLong's test. Full metrics with CIs for every model are in [`results/revision/test_metrics_bootstrap_delong.csv`](results/revision/test_metrics_bootstrap_delong.csv).
+Confidence intervals come from 2,000 class-stratified patient-level bootstrap resamples of the test set. AUROCs are compared with DeLong's test (exploratory; Holm-adjusted p = 1.00 for all six comparisons). Calibration (Brier score, intercept, slope) is in [`results/revision/calibration.csv`](results/revision/calibration.csv). This is an exploratory internal benchmark on one public cohort, and non-significant differences do not demonstrate equivalence. Full metrics with CIs for every model are in [`results/revision/test_metrics_bootstrap_delong.csv`](results/revision/test_metrics_bootstrap_delong.csv).
 
 ## Repository layout
 
@@ -33,7 +33,10 @@ Confidence intervals come from 2,000 class-stratified patient-level bootstrap re
 ├── train_mixture_of_experts_ucsf.py      # FusionMoE (radiomic MLP + CNN–Transformer imaging expert + gate)
 ├── interpret_*.py                        # slice-occlusion and random-forest feature-importance analyses
 ├── revision_stats.py                     # bootstrap CIs, DeLong tests, per-class metrics (Tables 1–2)
+├── revision2_stats.py                    # Holm adjustment, calibration, FusionMoE gate distribution (Table 6, Figure 5)
+├── occlusion_cohort_summary.py           # cohort-level summary of slice occlusion (all 75 test patients)
 ├── make_revision_figures.py              # Figures 1–4
+├── requirements_analysis_lock.txt        # pinned environment for all CPU analyses
 ├── *.sbatch, submit_*.sh, run_*.sh       # Slurm job and submission scripts (Stanford FarmShare)
 ├── requirements_*.txt                    # Python dependencies per model family
 ├── results/
@@ -70,7 +73,15 @@ pip install -r requirements_resnet.txt          # deep learning models (adds PyT
 pip install matplotlib                          # figures
 ```
 
-Software used for the paper: deep learning models with PyTorch ≥ 2.6 and Python 3.14 on a single NVIDIA GPU. Classical models and statistics with Python 3.13, scikit-learn 1.10.0, SciPy 1.16, NumPy 2.3, pandas 2.3, and nibabel.
+For an exact environment for the CPU analyses (classical models, statistics, calibration, occlusion summary, figures), use the lock file:
+
+```bash
+pip install -r requirements_analysis_lock.txt   # Python 3.13
+```
+
+The classical-model predictions and all statistics are identical under this lock file and under the earlier environment (scikit-learn 1.10.0, SciPy 1.16, NumPy 2.3, pandas 2.3). The deep learning models were trained on Stanford FarmShare with PyTorch ≥ 2.6 and Python 3.14 on a single NVIDIA GPU; that environment's exact package versions were not recorded.
+
+**Determinism.** All scripts seed Python, NumPy, and PyTorch with 229, and PyTorch derives each data-loader worker's seed from this state. cuDNN benchmark mode and mixed precision are enabled for the deep learning models, so GPU retraining is not bit-for-bit deterministic and may give slightly different predictions. The saved test predictions in `results/` reproduce every number in the paper exactly.
 
 ## Reproducing the results
 
@@ -84,7 +95,7 @@ python train_random_forest_ucsf.py --feature-csv results/radiomic_features.csv \
     --out-dir outputs/random_forest_baseline --no-refit
 ```
 
-Without `--no-refit`, the selected model is refit on training + validation data before testing. That was the protocol in the original submission; both versions are compared in Supplementary Table S1. To re-extract features from the images instead, omit the feature-table argument and pass `--data-dir UCSF-PDGM-v5 --label-csv UCSF-PDGM-metadata_v5.csv --id-col ID --grade-col "WHO CNS Grade"`.
+Without `--no-refit`, the selected model is refit on training + validation data before testing. That was the protocol in the original submission; both versions are compared in Table 5 of the paper. To re-extract features from the images instead, omit the feature-table argument and pass `--data-dir UCSF-PDGM-v5 --label-csv UCSF-PDGM-metadata_v5.csv --id-col ID --grade-col "WHO CNS Grade"`.
 
 ### Deep learning models (GPU and imaging data required)
 
@@ -100,10 +111,16 @@ The scripts can also be run directly, e.g. `python train_pretrained_slice_transf
 
 ```bash
 python revision_stats.py          # writes results/revision/test_metrics_bootstrap_delong.csv
+python revision2_stats.py         # Holm-adjusted p-values, calibration, gate weights; figures/fig5_calibration_gating.png
+python occlusion_cohort_summary.py  # cohort-level occlusion summary (needs the tumor masks from the imaging data)
 python make_revision_figures.py   # writes figures/ (Figure 1 needs the imaging data)
 ```
 
-`revision_stats.py` reads the saved test predictions in `results/`, so it reproduces Tables 1–2 without retraining anything.
+`revision_stats.py` and `revision2_stats.py` read the saved test predictions in `results/`, so they reproduce Tables 1, 2, and 6 and Figure 5 without retraining anything.
+
+## Version used for the paper
+
+The results in the paper correspond to release **v2.0** of this repository. Later commits, if any, will not change that release.
 
 ## Citation
 

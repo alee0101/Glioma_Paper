@@ -1,0 +1,7 @@
+Model,DeLong_p_vs_SliceFormer,Holm_p
+3D ResNet,0.17300809366015135,1.0
+Logistic Regression,0.17665406871880507,1.0
+Fusion Mixture-of-Experts,0.3444055509759407,1.0
+Scratch SliceFormer,0.38021133605427504,1.0
+2D CNN + Slice Pooling,0.39901818878314477,1.0
+Random Forest,1.0,1.0
